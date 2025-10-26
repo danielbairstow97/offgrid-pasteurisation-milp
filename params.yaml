@@ -1,0 +1,49 @@
+locations:
+  Atherton:
+    latitude: -17.2658
+    longitude: 145.4780
+    land_price: 50000 # $/ha
+    sundry_cost: 0.18
+    grid_tarrif: 0.000285 # $/Wh
+  Kempsey:
+    latitude: -31.0833
+    longitude: 152.833
+    land_price: 30000
+    sundry_cost: 0.12
+    grid_tarrif: 0.000208 # $/Wh
+  Ballarat:
+    latitude: -37.5608
+    longitude: 143.8475
+    land_price: 23000
+    sundry_cost: 0.10
+    grid_tarrif: 0.000121 # $/Wh
+process:
+  batch_volume: 30000 #L/day
+  batch_delivery: 12 # hour in day
+  max_rate: 5000 #L/hr
+  max_demand: 160000 # W
+system:
+  pv:
+    collector_width: 2.8
+    eta_module: 0.19
+    eta_inverter: 0.96
+    install_cost: 1.285 #$/W
+    land_adjustment: 1.1 # Extra land for access
+    module_cost: 1.285 # $/W
+    max_capacity: 50000000 # W
+    emissions_embodied: 1 #kg/W
+  battery:
+    install_cost_2025: 1.1 # $/Wh
+    install_cost_2035: 0.257 # $/Wh
+    lifetime: 6
+    eta_battery: 0.96 # %
+    min_capacity: 5000 # W
+    max_capacity: 10000000 # W
+    emissions_embodied: 0.115 # kg/Wh
+  finance:
+    loan_interest: 0.07
+    inflation: 0.025
+    project_lifetime: 20
+    capital_depreciation: 0.1
+    om_rate: 0.02
+    LGC_discount: 0.000167 # $/Wh yearly

@@ -1,0 +1,14 @@
+\ Model pv_bess_pasteurisation_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+\ Signature: 0x717cb8e710dd9833
+Maximize
+ 
+Subject To
+ cleaning_before_delivery[1990_07_15T11_00_00]:
+   process[1990_07_15T11_00_00] = 0
+ facility_demand_def[1990_07_15T11_00_00]:
+   - 28.9744 process[1990_07_15T11_00_00]
+   + facility_demand[1990_07_15T11_00_00] = -0.0018376
+Bounds
+ process[1990_07_15T11_00_00] free
+End

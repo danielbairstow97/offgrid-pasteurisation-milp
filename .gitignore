@@ -1,0 +1,9 @@
+**/gurobi.lic
+offgrid/.dvc/**
+**/__pycache__/** */
+**/gurobi.lic
+.dvc/** */
+.dvc
+data/**/*.csv
+results/**/*.csv
+results/**/*.ilp

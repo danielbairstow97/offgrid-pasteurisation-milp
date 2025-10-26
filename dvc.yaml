@@ -1,0 +1,62 @@
+stages:
+  get_location_tmy:
+    cmd: python stages/get_location_tmy.py
+      --location ${item.location}
+      --output data/tmy/${item.location}.csv
+    deps:
+      - stages/get_location_tmy.py
+    matrix:
+      location: [Atherton, Kempsey, Ballarat]
+    outs:
+      - data/tmy/${item.location}.csv
+  get_system_tmy:
+    cmd: python stages/get_system_tmy.py
+      --location ${item.location}
+      --tilt ${item.tilt}
+      --azimuth ${item.azimuth}
+      --gcr ${item.gcr}
+      --tmy data/tmy/${item.location}.csv
+      --output data/racked_tmy/location=${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}.csv
+    deps:
+      - stages/get_system_tmy.py
+      - data/tmy/${item.location}.csv
+    matrix:
+      location: [Atherton, Kempsey, Ballarat]
+      tilt: [0, 15, 30, 45, 60, 75, 90]
+      azimuth: [-30, 0, 30]
+      gcr: [0.2, 0.4, 0.8, 1]
+    outs:
+      - data/racked_tmy/location=${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}.csv
+  optimise_system:
+    cmd: >
+      python stages/optimise_system.py
+      --location ${item.location}
+      --tilt ${item.tilt}
+      --azimuth ${item.azimuth}
+      --gcr ${item.gcr}
+      --tmy data/racked_tmy/location=${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}.csv
+      --output results/optimisation/${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}
+    deps:
+      - stages/optimise_system.py
+      - stages/model_experiment.py
+      - data/racked_tmy/location=${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}.csv
+    matrix:
+      location: [Atherton, Kempsey, Ballarat]
+      # location: [Ballarat]
+      tilt: [0, 15, 30, 45, 60, 75, 90]
+      azimuth: [-30, 0, 30]
+      gcr: [0.2, 0.4, 0.8, 1]
+    params:
+      - locations
+      - process
+      - system
+    outs:
+      - results/optimisation/${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}/solution.csv
+      - results/optimisation/${item.location}_tilt=${item.tilt}_azimuth=${item.azimuth}_gcr=${item.gcr}/summary.csv
+  collate_summaries:
+    cmd: python stages/collate_summaries.py
+    deps:
+      - stages/collate_summaries.py
+      - data/optimisation_outputs/
+    outs:
+      - data/combined/combined_summary.csv
